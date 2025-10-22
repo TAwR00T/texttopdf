@@ -69,8 +69,8 @@ const getTextDirection = (text: string): 'rtl' | 'ltr' => {
     return 'rtl'; // Default for neutral or empty
 };
 
-const faHeaderSample = 'قنادی جیالتو | Gelato Pastry | هولیر (اربیل)، خیابان ۶۰ متری، روبه‌روی بیمارستان پار | info@gelato.com | +964 750 466 2233\nتاریخ: ۱۴۰۴/۰۶/۲۵\nشماره: GC-2025-0916\nپیوست: ندارد';
-const enHeaderSample = 'Gelato Confectionery | Gelato Pastry | Erbil, 60-Meter Street, Opposite Par Hospital | info@gelato.com | +964 750 466 2233\nDate: 2025/09/16\nReference Number: GC-2025-0916\nAttachment: None';
+const faHeaderSample = 'شرکت پیشرو صنعت | Pishro Sanat Co. | تهران، خیابان آزادی، پلاک ۱۲۳ | info@example.com | +98 21 88776655\nتاریخ: ۱۴۰۳/۰۵/۱۵\nشماره: PSC-2024-0806\nپیوست: ندارد';
+const enHeaderSample = 'Pishro Sanat Co. | Innovative Industry Solutions | 123 Azadi St., Tehran, Iran | info@example.com | +98 21 88776655\nDate: 2024/08/06\nReference Number: PSC-2024-0806\nAttachment: None';
 
 
 const App: React.FC = () => {
@@ -81,34 +81,33 @@ const App: React.FC = () => {
 This is an English paragraph to demonstrate LTR text alignment. It should be aligned to the left.
 - This is an English list item.
 - Another LTR list item.
-- List item with a reference code: Ref-12345
+- List item with a reference code: Ref-ABC-XYZ
 
-اینجانب عماد رشاد، کارفرما و صاحب قنادی جیالتو واقع در هولیر، عراق، بدین وسیله گواهی می‌نمایم که:
+بدینوسیله گواهی می‌شود که آقای/خانم نمونه، کارمند این شرکت بوده و در سمت خود به خوبی انجام وظیفه نموده‌اند.
 
 اطلاعات فردی
-- نام و نام خانوادگی: فرزین کرمی
-- نام پدر: محمدرحیم
-- شماره ملی: ‏۳۸۳۰۲۸۲۶۴۸
-- سمت: استادکار دکوراتور کیک
-- مدت اشتغال: ‏۲۰۲۳ تا ۲۰۲۵
+- نام و نام خانوادگی: شخص نمونه
+- نام پدر: نام نمونه
+- شماره ملی: ۱۲۳۴۵۶۷۸۹۰
+- سمت: کارشناس ارشد نرم‌افزار
+- مدت اشتغال: از ۱۴۰۱ تا کنون
 
 مسئولیت‌ها و وظایف
 ایشان طی مدت همکاری مسئولیت‌های متعددی بر عهده داشته‌اند که مهم‌ترین آن‌ها عبارت‌اند از:
-- طراحی و تزئین کیک‌های خاص و سفارشی برای مراسم‌های متنوع با رعایت بالاترین استانداردهای کیفی
-- آموزش، هدایت و نظارت بر پرسنل بخش تزئین کیک
-- پایبندی کامل به اصول بهداشت، ایمنی و استانداردهای حرفه‌ای در فرآیند تولید
-- ارتباط مستقیم با مشتریان و اجرای سفارش‌های اختصاصی با خلاقیت و دقت بالا
+- توسعه و نگهداری سیستم‌های نرم‌افزاری شرکت
+- همکاری با تیم‌های دیگر برای ارائه راهکارهای نوآورانه
+- رعایت کامل استانداردهای کدنویسی و اصول حرفه‌ای
+- ارائه گزارش‌های دوره‌ای به مدیریت فنی
 
-An English sentence mid-document. Email: test@example.com
+An English sentence mid-document. Email: contact@example.com
 
 تاییدیه
-ایشان فردی متخصص، متعهد و خلاق در زمینه دکور کیک بوده و حضور ایشان نقش چشمگیری در رشد و اعتبار قنادی جیالتو داشته است. این گواهی بنا به درخواست نامبرده جهت ارائه به مراجع ذی‌ربط، سفارت‌ها و شرکت‌های بین‌المللی صادر می‌گردد.
+ایشان فردی متخصص، متعهد و خلاق بوده و همکاری با ایشان تجربه‌ای مثبت برای تیم ما بوده است. این گواهی بنا به درخواست نامبرده جهت ارائه به مراجع ذی‌ربط صادر می‌گردد.
 
 با احترام
-عماد رشاد
-مدیر قنادی جیالتو
-Mr. Emad Rashad, Gelato Pastry Director`);
-  const [fileName, setFileName] = useState<string>('گواهی-اشتغال-به-کار-فرزین-کریمی');
+مدیریت شرکت پیشرو صنعت
+CEO, Pishro Sanat Co.`);
+  const [fileName, setFileName] = useState<string>('سند-نمونه-شرکت-پیشرو');
   const [structuredHeader, setStructuredHeader] = useState<HeaderData | null>(null);
   const [aiHeaderInput, setAiHeaderInput] = useState<string>(faHeaderSample);
   
@@ -120,7 +119,7 @@ Mr. Emad Rashad, Gelato Pastry Director`);
   const [margins, setMargins] = useState<PageMargins>({ top: 22, bottom: 18, left: 18, right: 18 });
   const [pageSize, setPageSize] = useState<PageSize>('a4');
   const [pageBorder, setPageBorder] = useState<boolean>(false);
-  const [footerText, setFooterText] = useState<string>('شماره ثبت: ۱۲۳۴۵ | شناسه ملی: ۶۷۸۹۰ | آدرس دفتر مرکزی: تهران، ایران | Central Office: Tehran, Iran');
+  const [footerText, setFooterText] = useState<string>('شماره ثبت: ۱۲۳-۴۵۶ | شناسه ملی: ۹۸۷-۶۵۴ | آدرس دفتر مرکزی: تهران، ایران | Central Office: Tehran, Iran');
   const [embedFonts, setEmbedFonts] = useState<boolean>(true);
   const [documentLanguage, setDocumentLanguage] = useState<DocumentLanguage>('fa');
 
@@ -378,7 +377,7 @@ Based on your analysis, provide a JSON object with the following structure:
         link.download = `${(fileName || 'document').trim()}.jpeg`;
         link.click();
     } catch (e) {
-        console.error(e);
+        console.error("Error generating JPEG:", e);
         setError('خطایی در هنگام ساخت تصویر JPEG رخ داد.');
     } finally {
         setExportingFormat(null);
@@ -510,7 +509,9 @@ Based on your analysis, provide a JSON object with the following structure:
             },
         });
 
-        const blob = new Blob([fileBuffer], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        // Fix: The `htmlToDocx` function returns a Blob. The result, inferred as `unknown`,
+        // should be cast to Blob and used directly, not wrapped in a new Blob.
+        const blob = fileBuffer as Blob;
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = `${(fileName || 'document').trim()}.docx`;
@@ -552,28 +553,50 @@ Based on your analysis, provide a JSON object with the following structure:
     setExportingFormat('md');
     setError(null);
     try {
-        const title = text.split('\n')[0] || '';
-        const bodyLines = text.split('\n').slice(1);
+        const lines = text.split('\n');
+        const title = lines[0] || '';
         
+        const signatureBlockSeparator = documentLanguage === 'fa' ? 'با احترام' : 'Sincerely';
+        const signatureStartIndex = lines.findIndex(line => line.trim().startsWith(signatureBlockSeparator));
+        
+        const bodyLines = signatureStartIndex !== -1 
+            ? lines.slice(1, signatureStartIndex) 
+            : lines.slice(1);
+        const signatureLines = signatureStartIndex !== -1 
+            ? lines.slice(signatureStartIndex) 
+            : [];
+
         let markdown = `# ${title}\n\n`;
 
         bodyLines.forEach(line => {
             const trimmedLine = line.trim();
+            if (trimmedLine === '') {
+                markdown += '\n';
+                return;
+            }
             const isListItem = trimmedLine.startsWith('- ') || trimmedLine.startsWith('* ');
-            const isHeadingWithColon = trimmedLine.endsWith(':');
-            const isHeadingWithoutColon = !isListItem && !line.includes('.') && trimmedLine.length < 50 && trimmedLine.length > 0;
+            
+            // A better heuristic for headings: short, no punctuation at the end (except ':'), and not a list item.
+            const potentialHeading = !isListItem && trimmedLine.length < 50 && !/[.,;!?]$/.test(trimmedLine);
+            const isHeading = potentialHeading || trimmedLine.endsWith(':');
 
-            if (isHeadingWithColon || isHeadingWithoutColon) {
-                markdown += `## ${line}\n\n`;
+            if (isHeading) {
+                markdown += `## ${trimmedLine.replace(/:$/, '')}\n\n`;
             } else if (isListItem) {
                 markdown += `${line}\n`;
-            } else if (trimmedLine === '') {
-                 markdown += '\n';
-            }
-            else {
+            } else {
                 markdown += `${line}\n\n`;
             }
         });
+        
+        if (signatureLines.length > 0) {
+            markdown += '---\n\n';
+            signatureLines.forEach(line => {
+                if (line.trim()) {
+                    markdown += `_${line.trim()}_\n\n`; // Italicize signature lines
+                }
+            });
+        }
         
         const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
         const link = document.createElement('a');
@@ -590,7 +613,7 @@ Based on your analysis, provide a JSON object with the following structure:
     } finally {
         setExportingFormat(null);
     }
-  }, [text, fileName]);
+  }, [text, fileName, documentLanguage]);
 
   const handleGenerateCsv = useCallback(() => {
     setExportingFormat('csv');
